@@ -83,7 +83,21 @@ Follow the sequence below. For screenshots, exact field mappings, and troublesho
 
 ### Step 1 — Provision SharePoint lists (choose one method)
 
-#### Option A — PnP PowerShell and XML blueprint
+#### Option A — SPFx app and web part 
+
+when the **Operational Plan SPFx** `.sppkg` deployment package is available and your team has the required SharePoint administration permissions. **Read `Operational Plan SPFx - Installation Guide.docx` for the complete illustrated instructions.**
+
+1. **App Catalog access (one time):** A SharePoint Administrator must also be a **site admin of the Apps / App Catalog site** to upload packages. In the SharePoint admin center, open **Sites → Active sites → Apps → Membership → Site admins** and add the uploader if needed.
+2. **Upload package (one time or for a new version):** In the tenant App Catalog's **Manage apps**, upload the Operational Plan SPFx `.sppkg`, enable it if prompted, and confirm **State: Enabled** and **Valid app package: Yes**.
+3. **Install on each target site:** As a site owner, open the SharePoint site and select **Settings → Add an app → Operational Plan SPFx → Add**. Confirm it appears under **Site contents**. *Installing the app does not create lists.*
+4. **Provision lists:** Edit the site's Home page, add the **Operational Plan** web part, review its **Pre-flight check**, and click **Provision lists**. The provisioning user must have **Manage Lists** permission. Wait for all five lists to finish.
+5. **Verify:** Click **Verify** in the web part; confirm all lists and fields pass, inspect the lists in **Site contents**, then **Publish changes** to retain the web part (or **Discard edits** if it was only needed for setup).
+
+Both methods provision the same five lists: **Operational Plan Admin**, **Organization**, **Operational Plans**, **Project Plan**, and **OpPlan Approved Staging List**. Do **not** run both methods against the same site without first reviewing existing lists and their schema. If the SPFx verifier reports **Exists – differences**, consult the guide's troubleshooting section and resolve the differences before proceeding.
+
+**SPFx-specific prerequisites:** tenant App Catalog access for the uploader, site admin membership on the Apps site, site-owner access for installation, **Manage Lists** permission for provisioning, and the `.sppkg` package. The PowerShell module is only required for Option A.
+
+#### Option B — PnP PowerShell and XML blueprint (alternative)
 
 1. Keep `deploy_blueprint.ps1` and `Blueprint.xml` in the **same directory**.
 2. Install the required PowerShell module:
@@ -103,20 +117,8 @@ Follow the sequence below. For screenshots, exact field mappings, and troublesho
    - **OpPlan Approved Staging List**
 
 > **Caution:** Review the blueprint and existing target site before applying a provisioning script. Test in a nonproduction environment first.
+>
 
-#### Option B — SPFx app and web part (alternative)
-
-Use this method instead of Option A when the **Operational Plan SPFx** `.sppkg` deployment package is available and your team has the required SharePoint administration permissions. **Read `Operational Plan SPFx - Installation Guide.docx` for the complete illustrated instructions.**
-
-1. **App Catalog access (one time):** A SharePoint Administrator must also be a **site admin of the Apps / App Catalog site** to upload packages. In the SharePoint admin center, open **Sites → Active sites → Apps → Membership → Site admins** and add the uploader if needed.
-2. **Upload package (one time or for a new version):** In the tenant App Catalog's **Manage apps**, upload the Operational Plan SPFx `.sppkg`, enable it if prompted, and confirm **State: Enabled** and **Valid app package: Yes**.
-3. **Install on each target site:** As a site owner, open the SharePoint site and select **Settings → Add an app → Operational Plan SPFx → Add**. Confirm it appears under **Site contents**. *Installing the app does not create lists.*
-4. **Provision lists:** Edit the site's Home page, add the **Operational Plan** web part, review its **Pre-flight check**, and click **Provision lists**. The provisioning user must have **Manage Lists** permission. Wait for all five lists to finish.
-5. **Verify:** Click **Verify** in the web part; confirm all lists and fields pass, inspect the lists in **Site contents**, then **Publish changes** to retain the web part (or **Discard edits** if it was only needed for setup).
-
-Both methods provision the same five lists: **Operational Plan Admin**, **Organization**, **Operational Plans**, **Project Plan**, and **OpPlan Approved Staging List**. Do **not** run both methods against the same site without first reviewing existing lists and their schema. If the SPFx verifier reports **Exists – differences**, consult the guide's troubleshooting section and resolve the differences before proceeding.
-
-**SPFx-specific prerequisites:** tenant App Catalog access for the uploader, site admin membership on the Apps site, site-owner access for installation, **Manage Lists** permission for provisioning, and the `.sppkg` package. The PowerShell module is only required for Option A.
 
 ### Step 2 — Configure and publish Power BI reports
 
@@ -217,7 +219,7 @@ Refer to **Operational Plan Master Documentation** for:
 
 **Alternative list installation guide:** `Operational Plan SPFx - Installation Guide.docx` — use this for the SPFx-based SharePoint setup option.
 
-**Repository URL:** `[Add GitHub repository URL]`  
-**Branch / release:** `[Add approved branch or version]`  
-**Support / ownership:** `[Add responsible team or contact]`
+**Repository URL:** `https://github.com/MDJDOpsPlan/MDJDOps`  
+**Branch / release:** `Main' 
+
 
